@@ -1,7 +1,7 @@
 # Agent Skills
 
-Reusable, project-agnostic [skills for AI agents](https://agentskills.io/)
-(Claude Code, Cursor, Codex, etc.). Each skill defines a structured procedure
+Reusable, project-agnostic [skills for AI agents](https://agentskills.io/),
+set up for Claude Code and Cursor. Each skill defines a structured procedure
 that agents follow when invoked -- no project-specific references, so they work
 across any codebase as a starting point you customize per project.
 
