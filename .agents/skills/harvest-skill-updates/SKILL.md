@@ -43,7 +43,7 @@ Your report to the user may say where an idea came from. Committed text may not.
    .agents/skills/harvest-skill-updates/scripts/find-skill-copies.sh --diff <copy-path> <commit>
    ```
 
-   Only `SKILL.md` is compared; list the copy's skill directory to check for added scripts or references.
+   Only `SKILL.md` is compared, so a copy reported as identical may still have changed elsewhere. Compare its scripts, references, and assets by hand.
 
 3. **Classify every change** in the diff:
    - **General improvement**: a rule, check, or procedure step that would help in any project
@@ -66,7 +66,7 @@ Your report to the user may say where an idea came from. Committed text may not.
 
 - Treating divergence as a problem. Projects are meant to customize their copies.
 - Copying a passage from a project's copy and editing it down. Rewrite it instead.
-- Harvesting a project's conventions as general rules just because they are good conventions. A rule belongs in a generic skill only if it holds across tech stacks and projects.
+- Harvesting a project's conventions as general rules just because they are good conventions. A rule belongs in a generic skill only if it holds across tech stacks and projects, or in a skill's reference for one language if it holds across projects in that language.
 - Carrying over a source project's examples, even with names changed. Write new examples.
 - Editing or "updating" copies in other projects as part of a harvest.
 

@@ -13,6 +13,7 @@ across any codebase as a starting point you customize per project.
 | Skill              | Purpose                                                                                                    |
 |--------------------|------------------------------------------------------------------------------------------------------------|
 | `ask-questions`    | Gather structured requirements through targeted questions with discrete options before starting work       |
+| `code-comments`    | Write and check code comments: doc comments that state a contract, and step comments that say what and why |
 | `commit-message`   | Generate Beams-style commit messages with imperative subjects, what-and-why bodies, and ASCII-only output  |
 | `explore-codebase` | Systematically read existing patterns, helpers, and conventions before implementing changes                |
 | `make-todos`       | Decompose work into a tracked task list with proper granularity and sequencing                             |
@@ -73,6 +74,9 @@ terminology tied to a particular codebase. This includes examples: write new
 generic examples rather than adapting ones from a real project. When an idea
 comes from a project's copy of a skill, rewrite it from scratch rather than
 editing the project's text down. Skills should generalize across tech stacks.
+A skill may add an optional reference for one language, such as
+`references/go.md`, if its SKILL.md is complete without it and says when to read
+it.
 
 The `description` frontmatter field is critical: agents see only `name` and
 `description` when deciding whether a skill applies, and read the body only
@@ -83,7 +87,7 @@ Each skill should document:
 - When not to use it, if there are real exclusions worth spelling out
 - A concrete procedure
 - Anti-patterns to avoid
-- Related skills to chain into
+- Related skills to chain into, if there are any
 
 Write constraints as instructions ("Never ...", "Run ..."), not preferences
 ("Consider ...", "It is usually better to ..."). Soft phrasing reads as

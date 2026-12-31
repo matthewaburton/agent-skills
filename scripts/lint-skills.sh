@@ -5,7 +5,7 @@
 #   - YAML frontmatter with `name` and `description`
 #   - `name` matching the skill's directory name
 #   - a description that mentions the slash command (`/<name>`)
-#   - ASCII-only content
+#   - ASCII-only content, in SKILL.md and in every other text file of the skill
 # Then checks that the "Available skills" tables in README.md and AGENTS.md
 # list exactly the skills under skills/ and are identical to each other, and
 # that the prose sections the two files share are identical.
@@ -76,10 +76,13 @@ for f in "${skill_files[@]}"; do
     *) fail "$f: description does not mention /$dir_name" ;;
   esac
 
-  non_ascii="$(LC_ALL=C grep -n "$(printf '[\200-\377]')" "$f")"
-  if [ -n "$non_ascii" ]; then
-    fail "$f: non-ASCII characters on lines: $(echo "$non_ascii" | cut -d: -f1 | paste -sd, -)"
-  fi
+  # -I skips binary files, such as an image under assets/.
+  while IFS= read -r skill_file; do
+    non_ascii="$(LC_ALL=C grep -nI "$(printf '[\200-\377]')" "$skill_file")"
+    if [ -n "$non_ascii" ]; then
+      fail "$skill_file: non-ASCII characters on lines: $(echo "$non_ascii" | cut -d: -f1 | paste -sd, -)"
+    fi
+  done < <(find "$(dirname "$f")" -type f | sort)
 done
 
 # Print the table rows of the "## Available skills" section of a file.
